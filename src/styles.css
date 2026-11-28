@@ -167,3 +167,16 @@
 #lovable-badge {
   display: none !important;
 }
+
+/* Keep the entry form in document flow when mobile keyboards reduce height. */
+.auth-screen {
+  min-height: 100svh;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+.auth-screen h1, .auth-screen h2 { letter-spacing: 0; }
+@media (min-width: 768px) {
+  .auth-screen { padding: 3rem; }
+}
+@media (min-width: 1024px) {
+  .auth-screen { padding: 4rem; }
+}

@@ -10,6 +10,11 @@ export const Route = createFileRoute("/_authenticated/vendas_/$id")({
   head: () => ({
     meta: [
       { title: "Comprovante — B&D Produtos Naturais" },
+      { name: "description", content: "Detalhes e comprovantes de uma venda da B&D Produtos Naturais." },
+      { property: "og:title", content: "Comprovante — B&D Produtos Naturais" },
+      { property: "og:description", content: "Detalhes e comprovantes de uma venda da B&D Produtos Naturais." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),

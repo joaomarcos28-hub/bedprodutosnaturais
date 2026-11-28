@@ -5,6 +5,16 @@ import { useSession } from "@/lib/auth";
 
 // A home direciona para o painel (logado) ou para a tela de entrada.
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Início — B&D Produtos Naturais" },
+      { name: "description", content: "Entre na B&D Produtos Naturais para acompanhar seu estoque e suas vendas." },
+      { property: "og:title", content: "Início — B&D Produtos Naturais" },
+      { property: "og:description", content: "Entre na B&D Produtos Naturais para acompanhar seu estoque e suas vendas." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 

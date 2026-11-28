@@ -2,6 +2,11 @@
 
 Sistema de estoque e vendas porta a porta (dono / supervisor / vendedor).
 
+## Pedido atual
+- [x] Confirmar ativação da skill Refatorar Código.
+- [x] Ajustar a tela inicial para celulares iOS/Android, tablets e computadores.
+- [x] Verificar a tela inicial nos diferentes tamanhos (320–1440px, paisagem e altura reduzida).
+
 ## Infra
 - [ ] Ativar Lovable Cloud (banco + auth + storage)
 - [ ] Migration: schema completo (produtos, equipes, estoques, vendas, campanhas, histórico, localização) + GRANTs + RLS
