@@ -174,9 +174,10 @@
   padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
 }
 .auth-screen h1, .auth-screen h2 { letter-spacing: 0; }
+.auth-background { object-position: center; }
 @media (min-width: 768px) {
-  .auth-screen { padding: 3rem; }
+  .auth-screen { padding: 2rem 3rem 1rem; }
 }
 @media (min-width: 1024px) {
-  .auth-screen { padding: 4rem; }
+  .auth-screen { padding: 3rem 4rem 1rem; }
 }

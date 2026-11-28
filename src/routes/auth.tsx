@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
 import { ADMIN_EMAIL } from "@/lib/admin";
 import { Button, Input, Label } from "@/components/ui";
+import { DevCredit } from "@/components/DevCredit";
 import { ArrowRight, Instagram, Leaf, Phone } from "lucide-react";
 import { toast } from "sonner";
 
@@ -68,10 +69,10 @@ function AuthPage() {
   }
 
   return (
-    <main className="auth-screen relative isolate flex items-center justify-center bg-secondary">
-      <img src={bgAsset.url} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-contain" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-background/60" />
-      <div className="mx-auto grid w-full max-w-6xl min-w-0 gap-6 md:gap-10 lg:grid-cols-[1fr_26rem] lg:items-center lg:gap-16">
+    <main className="auth-screen relative isolate flex flex-col bg-secondary">
+      <img src={bgAsset.url} alt="" aria-hidden="true" className="auth-background pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-background/45" />
+      <div className="my-auto mx-auto grid w-full max-w-6xl min-w-0 gap-6 md:gap-10 lg:grid-cols-[1fr_26rem] lg:items-center lg:gap-16">
       <header className="min-w-0 text-center lg:text-left">
         <div className="flex items-center justify-center gap-3 lg:justify-start">
           <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft lg:flex">
@@ -120,6 +121,7 @@ function AuthPage() {
             </form>
       </section>
       </div>
+      <DevCredit showSignature className="mt-6 shrink-0 lg:mt-10" />
     </main>
   );
 }

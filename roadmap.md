@@ -3,6 +3,9 @@
 Sistema de estoque e vendas porta a porta (dono / supervisor / vendedor).
 
 ## Pedido atual
+- [x] Ajustar o fundo proporcionalmente, sem faixas vazias.
+- [x] Exibir “Desenvolvido por jmarcoslds” abaixo da entrada.
+- [x] Verificar fundo e assinatura em celular, tablet e computador (320, 390, 768 e 1280px).
 - [x] Confirmar ativação da skill Refatorar Código.
 - [x] Ajustar a tela inicial para celulares iOS/Android, tablets e computadores.
 - [x] Verificar a tela inicial nos diferentes tamanhos (320–1440px, paisagem e altura reduzida).
