@@ -3,6 +3,9 @@
 Sistema de estoque e vendas porta a porta (dono / supervisor / vendedor).
 
 ## Pedido atual
+- [x] Corrigir mapa, recebimentos, equipes, estoque, campanhas e acesso após remoção.
+- [x] Verificar as proteções com contas temporárias de supervisor/vendedor, venda, comprovante e mapa.
+- [ ] Aguardar expiração dos links de comprovantes emitidos antes da correção (até uma hora); novos links não são emitidos.
 - [x] Ajustar o fundo proporcionalmente, sem faixas vazias.
 - [x] Exibir “Desenvolvido por jmarcoslds” abaixo da entrada.
 - [x] Verificar fundo e assinatura em celular, tablet e computador (320, 390, 768 e 1280px).

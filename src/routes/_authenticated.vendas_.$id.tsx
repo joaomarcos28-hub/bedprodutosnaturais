@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { getSaleReceipts } from "@/lib/receipts.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { brl, formatDateTime, paymentLabel } from "@/lib/format";
 import { Badge, Card, CardContent, CardHeader, CardTitle, Spinner } from "@/components/ui";
@@ -56,29 +57,17 @@ function SaleDetail() {
     },
   });
 
-  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
-  const [sigUrl, setSigUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function resolve() {
-      if (!sale) return;
-      if (sale.photo_url) {
-        if (sale.photo_url.startsWith("http")) setPhotoUrl(sale.photo_url);
-        else {
-          const { data } = await supabase.storage.from("receipts").createSignedUrl(sale.photo_url, 3600);
-          if (data) setPhotoUrl(data.signedUrl);
-        }
-      }
-      if (sale.signature_url) {
-        if (sale.signature_url.startsWith("http")) setSigUrl(sale.signature_url);
-        else {
-          const { data } = await supabase.storage.from("receipts").createSignedUrl(sale.signature_url, 3600);
-          if (data) setSigUrl(data.signedUrl);
-        }
-      }
-    }
-    void resolve();
-  }, [sale]);
+  const fetchReceipts = useServerFn(getSaleReceipts);
+  const { data: receipts, isPending: receiptsPending, error: receiptsError } = useQuery({
+    queryKey: ["sale-receipts", id],
+    enabled: !!sale && !!(sale.photo_url || sale.signature_url),
+    queryFn: () => fetchReceipts({ data: { saleId: id } }),
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnWindowFocus: true,
+  });
+  const photoUrl = receipts?.photo ?? null;
+  const sigUrl = receipts?.signature ?? null;
 
   if (isLoading || !sale) return <Spinner />;
 
@@ -141,6 +130,7 @@ function SaleDetail() {
             </div>
           </div>
 
+          {receiptsError && <p role="alert" className="text-sm text-destructive">Não foi possível abrir os comprovantes. Tente novamente.</p>}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <p className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
@@ -152,7 +142,7 @@ function SaleDetail() {
                   <span className="mt-1 block text-xs text-muted-foreground">Toque para ampliar</span>
                 </a>
               ) : (
-                <div className="flex h-40 items-center justify-center rounded-xl bg-muted text-xs text-muted-foreground">Sem foto</div>
+                <div className="flex h-40 items-center justify-center rounded-xl bg-muted text-xs text-muted-foreground">{sale.photo_url && receiptsPending ? "Carregando foto…" : "Sem foto"}</div>
               )}
             </div>
             <div>
@@ -160,9 +150,9 @@ function SaleDetail() {
                 <PenLine className="h-4 w-4" /> Assinatura do cliente
               </p>
               {sigUrl ? (
-                <img src={sigUrl} alt="Assinatura do cliente" loading="lazy" decoding="async" className="w-full rounded-xl border border-border bg-white object-contain" />
+                <img src={sigUrl} alt="Assinatura do cliente" loading="lazy" decoding="async" className="w-full rounded-xl border border-border bg-card object-contain" />
               ) : (
-                <div className="flex h-40 items-center justify-center rounded-xl bg-muted text-xs text-muted-foreground">Sem assinatura</div>
+                <div className="flex h-40 items-center justify-center rounded-xl bg-muted text-xs text-muted-foreground">{sale.signature_url && receiptsPending ? "Carregando assinatura…" : "Sem assinatura"}</div>
               )}
             </div>
           </div>

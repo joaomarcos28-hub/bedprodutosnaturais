@@ -443,6 +443,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_active_member: { Args: never; Returns: boolean }
       is_team_supervisor: {
         Args: { p_seller: string; p_supervisor: string }
         Returns: boolean

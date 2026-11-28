@@ -54,13 +54,19 @@ export function TeamMap({ markers }: { markers: MapMarker[] }) {
           iconAnchor: m.big ? [13, 13] : [9, 9],
         });
         const marker = L.marker([m.lat, m.lng], { icon });
-        marker.bindPopup(`<strong>${m.label}</strong>${m.time ? `<br/>${m.time}` : ""}`);
+        const popup = document.createElement("div");
+        const label = document.createElement("strong");
+        label.textContent = m.label;
+        popup.append(label);
+        if (m.time) popup.append(document.createElement("br"), document.createTextNode(m.time));
+        marker.bindPopup(popup);
         group.addLayer(marker);
       });
       const map = mapRef.current as { fitBounds: (b: [number, number][], o: object) => void; setView: (c: [number, number], z: number) => void } | null;
       if (map && !fittedRef.current && markers.length > 0) {
         fittedRef.current = true;
-        if (markers.length === 1) map.setView([markers[0]!.lat, markers[0]!.lng], 15);
+        const first = markers[0];
+        if (markers.length === 1 && first) map.setView([first.lat, first.lng], 15);
         else map.fitBounds(markers.map((m) => [m.lat, m.lng] as [number, number]), { padding: [40, 40], maxZoom: 16 });
       }
     }

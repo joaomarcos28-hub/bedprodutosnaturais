@@ -145,7 +145,7 @@ function VendasPage() {
                 <div className="flex items-center gap-2">
                   {s.photo_url && <Badge className="bg-secondary text-secondary-foreground">com foto</Badge>}
                   {s.signature_url && <Badge className="bg-secondary text-secondary-foreground">assinado</Badge>}
-                  {isPrazo && (
+                  {isPrazo && (role === "owner" || role === "supervisor") && (
                     <Button
                       size="sm"
                       variant={s.paid_at ? "ghost" : "outline"}

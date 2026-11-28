@@ -10,3 +10,6 @@
 <!-- LOVABLE:END -->
 
 - Keep the entry screen's brand, contacts and access form in normal document flow with a mobile-first grid; this prevents overlap on short screens and when the on-screen keyboard opens.
+- Gate database access with a restrictive active-membership policy and protect membership fields with a trigger; existing tokens must lose access immediately after removal.
+- Read receipt bytes only through an authenticated server function after sale-level RLS authorization; signed storage capabilities cannot enforce immediate removal.
+- Assign campaigns on sale insertion by the seller's team and decrement inventory with conditional atomic updates; client choices and concurrent requests must not corrupt attribution or stock.
