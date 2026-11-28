@@ -71,6 +71,20 @@
       "when": 1790683509839,
       "tag": "0009_controle_a_prazo",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795830136687,
+      "tag": "0010_corrige_falhas_de_seguranca",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795830213726,
+      "tag": "0011_comprovantes_leitura_explicita",
+      "breakpoints": true
     }
   ]
 }

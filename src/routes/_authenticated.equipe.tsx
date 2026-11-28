@@ -465,7 +465,10 @@ function SupervisorTeam() {
       if (!total || total <= 0) throw new Error("Informe o valor vendido.");
       let photoPath: string | undefined;
       if (salePhoto) {
-        photoPath = `${saleFor.id}/nota-${Date.now()}.jpg`;
+        const { data: sess } = await supabase.auth.getSession();
+        const myId = sess.session?.user.id;
+        if (!myId) throw new Error("Sessão expirada. Entre novamente.");
+        photoPath = `${myId}/nota-${saleFor.id}-${Date.now()}.jpg`;
         const { error: upErr } = await supabase.storage.from("receipts").upload(photoPath, salePhoto, { contentType: salePhoto.type || "image/jpeg" });
         if (upErr) throw new Error("Falha ao enviar a foto da nota.");
       }

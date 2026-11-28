@@ -1,11 +1,10 @@
 import bgAsset from "@/assets/bd-logo-fundo.jpg.asset.json";
 const bgImage = bgAsset.url;
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
-import { ADMIN_EMAIL, ensureAdminAccount } from "@/lib/admin.functions";
+import { ADMIN_EMAIL } from "@/lib/admin";
 import { Button, Card, CardContent, Input, Label } from "@/components/ui";
 import { Instagram, Leaf, Phone } from "lucide-react";
 import { toast } from "sonner";
@@ -31,7 +30,6 @@ function AuthPage() {
   const [teamMode, setTeamMode] = useState(false);
   const navigate = useNavigate();
   const { data: session } = useSession();
-  const ensureAdmin = useServerFn(ensureAdminAccount);
 
   useEffect(() => {
     if (session) void navigate({ to: "/dashboard", replace: true });
@@ -41,7 +39,6 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     try {
-      await ensureAdmin();
       const inputVal = teamMode ? loginId.trim() : "";
       let targetEmail = inputVal;
       

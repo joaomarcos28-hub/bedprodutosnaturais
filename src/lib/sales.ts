@@ -15,7 +15,11 @@ export async function getCurrentCoords(): Promise<{ latitude: number; longitude:
 
 /** Upload a file to the private receipts bucket and return its path. */
 export async function uploadReceipt(file: Blob, fileName: string, contentType: string, errorLabel: string): Promise<string> {
-  const path = `${crypto.randomUUID()}/${fileName}`;
+  const { data } = await supabase.auth.getSession();
+  const uid = data.session?.user.id;
+  if (!uid) throw new Error(`Falha ao enviar ${errorLabel}: sessão expirada.`);
+  // Cada pessoa só pode enviar arquivos dentro da própria pasta.
+  const path = `${uid}/${crypto.randomUUID()}-${fileName}`;
   const { error } = await supabase.storage.from("receipts").upload(path, file, { contentType });
   if (error) throw new Error(`Falha ao enviar ${errorLabel}: ${error.message}`);
   return path;

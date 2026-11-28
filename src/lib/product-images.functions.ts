@@ -80,8 +80,13 @@ Fundo claro e natural, com folhas verdes, madeira clara e luz suave de janela. C
 export const getProductImageUrls = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => z.object({ paths: z.array(z.string().max(200)).max(500) }).parse(data))
-  .handler(async ({ data }) => {
-    const paths = [...new Set(data.paths.filter(Boolean))];
+  .handler(async ({ data, context }) => {
+    const requested = [...new Set(data.paths.filter(Boolean))];
+    if (!requested.length) return {} as Record<string, string>;
+    // Só gera links para fotos que pertencem a produtos cadastrados.
+    const { data: rows, error } = await context.supabase.from("products").select("image_url").in("image_url", requested);
+    if (error) throw new Error("Falha ao carregar as fotos.");
+    const paths = [...new Set((rows ?? []).map((r) => r.image_url).filter((x): x is string => !!x))];
     if (!paths.length) return {} as Record<string, string>;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: signed } = await supabaseAdmin.storage.from(BUCKET).createSignedUrls(paths, 60 * 60 * 6);
