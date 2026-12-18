@@ -71,7 +71,7 @@ function AuthPage() {
   return (
     <main className="auth-screen relative isolate flex flex-col bg-secondary">
       <img src={bgAsset.url} alt="" aria-hidden="true" className="auth-background pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-background/45" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(32,72,52,0.28),rgba(247,245,239,0.62))]" />
       <div className="my-auto mx-auto grid w-full max-w-6xl min-w-0 gap-6 md:gap-10 lg:grid-cols-[1fr_26rem] lg:items-center lg:gap-16">
       <header className="min-w-0 text-center lg:text-left">
         <div className="flex items-center justify-center gap-3 lg:justify-start">
@@ -79,8 +79,8 @@ function AuthPage() {
             <Leaf className="h-6 w-6" />
           </span>
           <div>
-            <h1 className="font-display text-4xl font-bold leading-none tracking-normal text-primary lg:text-6xl">B&D</h1>
-            <p className="mt-2 text-base font-semibold text-primary">Produtos Naturais</p>
+            <h1 className="font-display text-4xl font-bold leading-none tracking-normal bg-linear-to-br from-primary to-primary-glow bg-clip-text text-transparent lg:text-6xl">B&D</h1>
+            <p className="mt-2 text-base font-semibold text-primary/85">Produtos Naturais</p>
           </div>
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-2 lg:mt-6 lg:justify-start">
@@ -95,7 +95,7 @@ function AuthPage() {
         </div>
       </header>
 
-      <section aria-labelledby="access-title" className="relative mx-auto w-full min-w-0 max-w-md rounded-2xl border border-primary/15 bg-card/95 p-5 shadow-elegant backdrop-blur-md sm:p-8">
+      <section aria-labelledby="access-title" className="relative mx-auto w-full min-w-0 max-w-md rounded-2xl border border-primary/10 bg-card/96 p-5 shadow-elegant backdrop-blur-md sm:p-8">
         <div className="mb-6 text-center">
           <h2 id="access-title" className="font-display text-2xl font-semibold tracking-normal text-foreground">{teamMode ? "Acesso da equipe" : "Acesso do dono"}</h2>
         </div>
@@ -111,7 +111,7 @@ function AuthPage() {
                 <Label htmlFor="password" className="text-base">Senha</Label>
                 <Input id="password" className="h-12 !text-base" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" placeholder="Sua senha de acesso" />
               </div>
-              <Button type="submit" className="h-12 w-full text-base" disabled={busy}>
+              <Button type="submit" className="h-12 w-full text-base text-[oklch(0.18_0.025_155)]" disabled={busy}>
                 {busy ? "Entrando…" : "Entrar"}
                 {!busy && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
               </Button>
