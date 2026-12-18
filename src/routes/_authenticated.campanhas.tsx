@@ -154,7 +154,7 @@ function CampanhasPage() {
                   <p className="font-medium">
                     Campanha #{String(c.number).padStart(3, "0")} {c.name ? `· ${c.name}` : ""}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {formatDate(c.start_date)} → {formatDate(c.end_date)}
                   </p>
                 </div>
@@ -189,8 +189,8 @@ function CampanhasPage() {
                       selectedDay === d ? "border-primary bg-secondary" : "border-border hover:bg-accent"
                     }`}
                   >
-                    <p className="text-[10px] uppercase text-muted-foreground">Dia {String(d).padStart(2, "0")}</p>
-                    <p className="text-xs font-semibold">{info ? brl(info.total) : "—"}</p>
+                    <p className="text-xs uppercase text-muted-foreground">Dia {String(d).padStart(2, "0")}</p>
+                    <p className="text-sm font-semibold">{info ? brl(info.total) : "—"}</p>
                   </button>
                 );
               })}
@@ -270,7 +270,7 @@ function CampanhasPage() {
               </select>
             </div>
           )}
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Duração: {formatDate(startDate + "T12:00:00")} → {formatDate(toISODate(addDays(new Date(startDate + "T12:00:00"), 19)))}
           </p>
           <Button type="submit" className="w-full" disabled={create.isPending}>

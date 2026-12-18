@@ -297,7 +297,7 @@ function OwnerTeams() {
                     </button>
                   )}
                 </div>
-                <p className="text-xs text-muted-foreground">{members.length} vendedor(es)</p>
+                <p className="text-sm text-muted-foreground">{members.length} vendedor(es)</p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {members.map((m) => (
                     <Badge key={m.id} className="flex items-center gap-1 bg-secondary text-secondary-foreground">
@@ -396,7 +396,7 @@ function OwnerTeams() {
                 <strong>Senha:</strong> {created.password}
               </p>
             </div>
-            <p className="text-xs text-muted-foreground">Guarde esses dados: a senha não aparece de novo.</p>
+            <p className="text-sm text-muted-foreground">Guarde esses dados: a senha não aparece de novo.</p>
             <Button className="w-full" onClick={() => setCreated(null)}>
               Entendi
             </Button>
@@ -548,7 +548,7 @@ function SupervisorTeam() {
               <CardContent className="flex items-center justify-between gap-3 p-4">
                 <div>
                   <p className="font-medium">{m.full_name}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {units} un. com ele · vendas hoje {brl(vendas)}
                   </p>
                 </div>
@@ -630,7 +630,7 @@ function SupervisorTeam() {
             <div key={p.id} className="flex items-center justify-between gap-3 rounded-lg bg-secondary/50 px-3 py-2">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{p.name}</p>
-                <p className="text-xs text-muted-foreground">central: {p.central_stock} un. · {brl(p.sale_price)}</p>
+                <p className="text-sm text-muted-foreground">central: {p.central_stock} un. · {brl(p.sale_price)}</p>
               </div>
               <QtyPicker value={qtys[p.id] ?? 0} onChange={(v) => setQtys({ ...qtys, [p.id]: Math.max(0, Math.min(v, p.central_stock)) })} />
             </div>

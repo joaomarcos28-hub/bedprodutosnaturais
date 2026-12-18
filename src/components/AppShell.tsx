@@ -122,7 +122,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </nav>
             <div className="border-t border-border/60 p-4">
               <p className="truncate text-sm font-medium">{profile?.full_name ?? session?.user?.email}</p>
-              <p className="text-xs text-muted-foreground">{role ? roleLabels[role] : "…"}</p>
+              <p className="text-sm text-muted-foreground">{role ? roleLabels[role] : "…"}</p>
             </div>
           </aside>
         </div>

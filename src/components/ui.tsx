@@ -7,7 +7,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-gradient-primary text-primary-foreground shadow-soft hover:shadow-elegant hover:brightness-110",
+        default: "bg-primary text-primary-foreground shadow-soft hover:shadow-elegant hover:brightness-95",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline: "border border-input bg-card text-foreground shadow-soft hover:border-primary/40 hover:bg-accent",
         ghost: "text-foreground hover:bg-secondary",
@@ -102,7 +102,7 @@ export function Spinner({ className, label = "Carregando…" }: { className?: st
   return (
     <div role="status" aria-live="polite" className={cn("flex flex-col items-center justify-center gap-3 p-10 animate-in fade-in duration-300", className)}>
       <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-primary/20 border-t-primary" />
-      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+      <span className="text-sm font-medium text-muted-foreground">{label}</span>
     </div>
   );
 }

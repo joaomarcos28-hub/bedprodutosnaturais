@@ -94,7 +94,7 @@ function HistoricoPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Administração</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Administração</p>
           <h1 className="font-display text-2xl font-semibold">Histórico de movimentações</h1>
           <p className="text-sm text-muted-foreground">Últimos {data.movements.length} registros de estoque e vendas.</p>
         </div>
@@ -121,11 +121,11 @@ function HistoricoPage() {
             className={`rounded-2xl border bg-card p-4 text-left shadow-sm transition-colors ${filter === s.key ? "border-primary ring-2 ring-primary/20" : "border-border hover:bg-secondary"}`}
           >
             <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-xs font-semibold uppercase tracking-wide">{s.label}</span>
+              <span className="text-sm font-semibold uppercase tracking-wide">{s.label}</span>
               <s.icon className="h-4 w-4" />
             </div>
             <p className="font-display mt-2 text-2xl font-semibold">{s.value}</p>
-            <p className="text-xs text-muted-foreground">unidades</p>
+            <p className="text-sm text-muted-foreground">unidades</p>
           </button>
         ))}
       </div>
@@ -138,7 +138,7 @@ function HistoricoPage() {
         <Card className="overflow-hidden">
           <div className="hidden md:block">
             <table className="w-full text-sm">
-              <thead className="bg-secondary/60 text-left text-xs uppercase tracking-wide text-muted-foreground">
+              <thead className="bg-secondary/60 text-left text-sm uppercase tracking-wide text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Data</th>
                   <th className="px-4 py-3 font-semibold">Tipo</th>
@@ -167,10 +167,10 @@ function HistoricoPage() {
               <li key={m.id} className="space-y-1 p-4 text-sm">
                 <div className="flex items-center justify-between gap-2">
                   <Badge className={typeStyles[m.type] ?? "bg-muted text-muted-foreground"}>{movementLabels[m.type] ?? m.type}</Badge>
-                  <span className="text-xs text-muted-foreground">{formatDateTime(m.created_at)}</span>
+                  <span className="text-sm text-muted-foreground">{formatDateTime(m.created_at)}</span>
                 </div>
                 <p className="font-medium">{m.quantity}× {m.product?.name ?? "produto removido"}</p>
-                <p className="text-xs text-muted-foreground">{who(m)}</p>
+                <p className="text-sm text-muted-foreground">{who(m)}</p>
               </li>
             ))}
           </ul>

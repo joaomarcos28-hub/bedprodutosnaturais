@@ -170,7 +170,7 @@ export function VenderPage() {
                 <CardContent className="flex items-center justify-between p-4">
                   <div>
                     <p className="font-medium">{r.product?.name ?? "Produto"}</p>
-                    <p className="text-xs text-muted-foreground">{brl(r.product?.sale_price)} / un.</p>
+                    <p className="text-sm text-muted-foreground">{brl(r.product?.sale_price)} / un.</p>
                   </div>
                   <Badge className="bg-secondary text-secondary-foreground">{r.quantity} un.</Badge>
                 </CardContent>
@@ -200,7 +200,7 @@ export function VenderPage() {
                   <div key={r.product_id} className="flex items-center justify-between gap-2 rounded-lg bg-secondary/50 px-3 py-2">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">{r.product.name}</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {brl(r.product.sale_price)} · {r.quantity} disponíveis
                       </p>
                     </div>
@@ -224,7 +224,7 @@ export function VenderPage() {
                 <div key={i.productId} className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{i.name}</p>
-                    <p className="text-xs text-muted-foreground">{brl(i.price)} / un.</p>
+                    <p className="text-sm text-muted-foreground">{brl(i.price)} / un.</p>
                   </div>
                   <QtyPicker
                     small
@@ -269,7 +269,7 @@ export function VenderPage() {
                 )}
               </div>
 
-              <p className="flex items-start gap-2 rounded-lg bg-secondary/50 p-3 text-xs text-muted-foreground">
+              <p className="flex items-start gap-2 rounded-lg bg-secondary/50 p-3 text-sm text-muted-foreground">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 A localização, a data e a hora são salvas automaticamente junto com a venda.
               </p>
@@ -310,7 +310,7 @@ export function VenderPage() {
               {photoPreview ? (
                 <button type="button" className="block w-full" onClick={() => photoInputRef.current?.click()} aria-label="Trocar foto">
                   <img src={photoPreview} alt="Prévia da ficha" className="max-h-48 w-full rounded-xl border border-border object-cover" />
-                  <span className="mt-1 block text-xs text-muted-foreground">Toque para trocar a foto</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">Toque para trocar a foto</span>
                 </button>
               ) : (
                 <Button variant="outline" className="w-full" onClick={() => photoInputRef.current?.click()}>
@@ -334,7 +334,7 @@ export function VenderPage() {
               {finishSale.isPending ? "Registrando…" : "Finalizar venda"}
             </Button>
             {(!photoFile || !signature) && (
-              <p className="text-center text-xs text-muted-foreground">Falta: {[!photoFile && "foto", !signature && "assinatura"].filter(Boolean).join(" e ")}</p>
+              <p className="text-center text-sm text-muted-foreground">Falta: {[!photoFile && "foto", !signature && "assinatura"].filter(Boolean).join(" e ")}</p>
             )}
             <Button variant="ghost" className="w-full" onClick={() => setStep(1)}>
               Voltar

@@ -106,7 +106,7 @@ function VendasPage() {
       >
         <p className="text-sm text-muted-foreground">A receber (vendas a prazo)</p>
         <p className="font-display text-2xl font-semibold">{brl(totalReceber)}</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           {pendentes.length} em aberto{vencidas.length > 0 ? ` · ${vencidas.length} vencida(s)` : ""} · {onlyPending ? "toque para ver todas" : "toque para ver só estas"}
         </p>
       </button>
@@ -127,13 +127,13 @@ function VendasPage() {
               <CardContent className="flex flex-wrap items-center justify-between gap-2 p-4">
                 <div className="min-w-0">
                   <p className="font-medium">{s.customer_name || "Cliente não informado"}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {role === "seller" ? "" : `${s.seller?.full_name ?? "—"} · `}
                     {formatDateTime(s.created_at)} · {paymentLabel(s.payment_method)}
                     {s.day_number ? ` · Dia ${s.day_number}` : ""}
                   </p>
                   {isPrazo && (
-                    <p className={`text-xs font-semibold ${s.paid_at ? "text-primary" : overdue ? "text-destructive" : "text-accent-foreground"}`}>
+                    <p className={`text-sm font-semibold ${s.paid_at ? "text-primary" : overdue ? "text-destructive" : "text-accent-foreground"}`}>
                       {s.paid_at
                         ? `Recebido em ${new Date(s.paid_at).toLocaleDateString("pt-BR")}`
                         : s.due_date

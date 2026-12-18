@@ -76,7 +76,7 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
             <video ref={videoRef} className="h-64 w-full object-cover" muted autoPlay playsInline />
           </div>
         )}
-        <p className="mt-3 text-center text-xs text-muted-foreground">
+        <p className="mt-3 text-center text-sm text-muted-foreground">
           O código é lido automaticamente quando ficará visível na tela.
         </p>
       </div>

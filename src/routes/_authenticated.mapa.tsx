@@ -137,12 +137,12 @@ function MapaPage() {
                 <span className={`h-3.5 w-3.5 shrink-0 rounded-full ${m.online ? "" : "opacity-40"}`} style={{ backgroundColor: m.color }} />
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">{m.label}</span>
-                  <span className={`block truncate text-xs ${m.online ? "text-primary" : "text-muted-foreground"}`}>{m.time}</span>
+                  <span className={`block truncate text-sm ${m.online ? "text-primary" : "text-muted-foreground"}`}>{m.time}</span>
                 </span>
               </a>
             ))}
           </div>
-          <p className="text-xs text-muted-foreground">Toque num nome para abrir o local no Google Maps.</p>
+          <p className="text-sm text-muted-foreground">Toque num nome para abrir o local no Google Maps.</p>
         </>
       )}
     </div>
@@ -153,7 +153,7 @@ function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-3 text-center shadow-soft">
       <p className="font-display text-2xl font-bold">{value}</p>
-      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="text-sm text-muted-foreground">{label}</p>
     </div>
   );
 }

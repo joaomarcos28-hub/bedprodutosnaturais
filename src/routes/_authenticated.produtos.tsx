@@ -268,7 +268,7 @@ function ProdutosPage() {
                       </Badge>
                     )}
                   </div>
-                  <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                     {p.barcode && (
                       <span className="inline-flex items-center gap-1">
                         <Barcode className="h-3 w-3" /> {p.barcode}
@@ -366,7 +366,7 @@ function ProdutosPage() {
               ) : preview ? (
                 <img src={preview} alt="Imagem gerada do produto" className="aspect-square w-full rounded-xl object-cover" />
               ) : (
-                <p className="text-xs text-muted-foreground">Preencha o nome (e a descrição, se quiser) e toque em "Gerar imagem".</p>
+                <p className="text-sm text-muted-foreground">Preencha o nome (e a descrição, se quiser) e toque em "Gerar imagem".</p>
               )}
             </div>
             {!form.id && (

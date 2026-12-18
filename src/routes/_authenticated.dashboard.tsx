@@ -52,7 +52,7 @@ function Stat({ icon, label, value, tone }: { icon: React.ReactNode; label: stri
           {icon}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-xs text-muted-foreground">{label}</p>
+          <p className="truncate text-sm text-muted-foreground">{label}</p>
           <p className="font-display text-lg font-semibold leading-tight">{value}</p>
         </div>
       </CardContent>
@@ -131,7 +131,7 @@ function OwnerDashboard() {
             {data.lowStockCount > 0 ? (
               <div className="flex items-center justify-between rounded-xl bg-destructive/10 p-3 text-destructive">
                 <span className="text-sm font-medium">{data.lowStockCount} produto(s) com estoque baixo no central</span>
-                <Link to="/produtos" className="text-xs underline font-semibold">Ver produtos</Link>
+                <Link to="/produtos" className="text-sm underline font-semibold">Ver produtos</Link>
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">Nenhum alerta crítico no momento.</p>
@@ -150,19 +150,19 @@ function OwnerDashboard() {
           <CardContent className="grid grid-cols-2 gap-2">
             <Link to="/produtos" className="flex flex-col items-center justify-center rounded-xl bg-secondary/55 p-4 text-center transition-colors hover:bg-secondary">
               <Boxes className="mb-2 h-5 w-5 text-primary" />
-              <span className="text-xs font-semibold">Produtos</span>
+              <span className="text-sm font-semibold">Produtos</span>
             </Link>
             <Link to="/equipe" className="flex flex-col items-center justify-center rounded-xl bg-secondary/55 p-4 text-center transition-colors hover:bg-secondary">
               <Users className="mb-2 h-5 w-5 text-primary" />
-              <span className="text-xs font-semibold">Equipes</span>
+              <span className="text-sm font-semibold">Equipes</span>
             </Link>
             <Link to="/vendas" className="flex flex-col items-center justify-center rounded-xl bg-secondary/55 p-4 text-center transition-colors hover:bg-secondary">
               <HandCoins className="mb-2 h-5 w-5 text-primary" />
-              <span className="text-xs font-semibold">Vendas</span>
+              <span className="text-sm font-semibold">Vendas</span>
             </Link>
             <Link to="/mapa" className="flex flex-col items-center justify-center rounded-xl bg-secondary/55 p-4 text-center transition-colors hover:bg-secondary">
               <MapPin className="mb-2 h-5 w-5 text-primary" />
-              <span className="text-xs font-semibold">Mapa</span>
+              <span className="text-sm font-semibold">Mapa</span>
             </Link>
           </CardContent>
         </Card>
@@ -282,7 +282,7 @@ function SellerDashboard() {
               </div>
             );
           })}
-          <p className="pt-1 text-xs text-muted-foreground">Atualizado às {formatDateTime(new Date().toISOString())}</p>
+          <p className="pt-1 text-sm text-muted-foreground">Atualizado às {formatDateTime(new Date().toISOString())}</p>
         </CardContent>
       </Card>
     </div>

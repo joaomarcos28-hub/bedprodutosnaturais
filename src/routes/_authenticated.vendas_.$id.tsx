@@ -106,14 +106,14 @@ function SaleDetail() {
               </div>
             )}
             {sale.latitude != null && (
-              <div className="col-span-2 flex items-center gap-1 text-xs text-muted-foreground">
+              <div className="col-span-2 flex items-center gap-1 text-sm text-muted-foreground">
                 <MapPin className="h-3.5 w-3.5" /> Localização registrada: {sale.latitude.toFixed(5)}, {sale.longitude?.toFixed(5)}
               </div>
             )}
           </div>
 
           <div className="rounded-xl border border-border">
-            <div className="border-b border-border px-4 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Produtos</div>
+            <div className="border-b border-border px-4 py-2 text-sm font-medium uppercase tracking-wide text-muted-foreground">Produtos</div>
             <div className="divide-y divide-border">
               {sale.items.map((it) => (
                 <div key={it.id} className="flex items-center justify-between px-4 py-2.5 text-sm">
@@ -139,10 +139,10 @@ function SaleDetail() {
               {photoUrl ? (
                 <a href={photoUrl} target="_blank" rel="noreferrer" title="Abrir foto em tamanho grande">
                   <img src={photoUrl} alt="Foto da ficha da venda" loading="lazy" decoding="async" className="w-full rounded-xl border border-border object-cover" />
-                  <span className="mt-1 block text-xs text-muted-foreground">Toque para ampliar</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">Toque para ampliar</span>
                 </a>
               ) : (
-                <div className="flex h-40 items-center justify-center rounded-xl bg-muted text-xs text-muted-foreground">{sale.photo_url && receiptsPending ? "Carregando foto…" : "Sem foto"}</div>
+                <div className="flex h-40 items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground">{sale.photo_url && receiptsPending ? "Carregando foto…" : "Sem foto"}</div>
               )}
             </div>
             <div>
@@ -152,13 +152,13 @@ function SaleDetail() {
               {sigUrl ? (
                 <img src={sigUrl} alt="Assinatura do cliente" loading="lazy" decoding="async" className="w-full rounded-xl border border-border bg-card object-contain" />
               ) : (
-                <div className="flex h-40 items-center justify-center rounded-xl bg-muted text-xs text-muted-foreground">{sale.signature_url && receiptsPending ? "Carregando assinatura…" : "Sem assinatura"}</div>
+                <div className="flex h-40 items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground">{sale.signature_url && receiptsPending ? "Carregando assinatura…" : "Sem assinatura"}</div>
               )}
             </div>
           </div>
 
           {(sale.photo_url || sale.signature_url) && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Registros salvos com segurança: <Badge className="bg-secondary text-secondary-foreground">comprovante</Badge>
             </p>
           )}

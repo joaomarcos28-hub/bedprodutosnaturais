@@ -79,7 +79,7 @@ export function SignaturePad({ onChange }: SignaturePadProps) {
         />
       </div>
       <div className="mt-2 flex items-center justify-between">
-        <span className="text-xs text-muted-foreground">
+        <span className="text-sm text-muted-foreground">
           {hasInk ? "Assinatura registrada" : "Peça para o cliente assinar com o dedo"}
         </span>
         <Button type="button" variant="outline" size="sm" onClick={clear}>

@@ -79,8 +79,8 @@ function AuthPage() {
             <Leaf className="h-6 w-6" />
           </span>
           <div>
-            <h1 className="font-display text-4xl font-bold leading-none tracking-normal bg-linear-to-br from-primary to-primary-glow bg-clip-text text-transparent lg:text-6xl">B&D</h1>
-            <p className="mt-2 text-base font-semibold text-primary/85">Produtos Naturais</p>
+            <h1 className="font-display text-3xl font-bold leading-none tracking-normal bg-linear-to-br from-primary to-secondary-foreground bg-clip-text text-transparent lg:text-5xl">B&D</h1>
+            <p className="mt-2 text-sm font-semibold text-secondary-foreground lg:text-base">Produtos Naturais</p>
           </div>
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-2 lg:mt-6 lg:justify-start">
@@ -111,7 +111,7 @@ function AuthPage() {
                 <Label htmlFor="password" className="text-base">Senha</Label>
                 <Input id="password" className="h-12 !text-base" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" placeholder="Sua senha de acesso" />
               </div>
-              <Button type="submit" className="h-12 w-full text-base text-[oklch(0.18_0.025_155)]" disabled={busy}>
+              <Button type="submit" className="h-12 w-full text-base" disabled={busy}>
                 {busy ? "Entrando…" : "Entrar"}
                 {!busy && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
               </Button>

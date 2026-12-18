@@ -60,7 +60,7 @@ function DiagnosticoPage() {
             onChange={(e) => setText(e.target.value)}
             rows={10}
             placeholder="Cole aqui a mensagem de erro…"
-            className="font-mono text-xs"
+            className="font-mono text-sm"
           />
           <Button onClick={handleAnalyze} disabled={busy || text.trim().length < 5}>
             <Sparkles className="mr-1 h-4 w-4" />

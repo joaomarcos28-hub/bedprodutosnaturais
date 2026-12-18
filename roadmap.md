@@ -11,7 +11,10 @@ Sistema de estoque e vendas porta a porta (dono / supervisor / vendedor).
 - [x] Exigir e gravar o vencimento de vendas a prazo na transação da venda.
 - [x] Enviar o vencimento na única chamada de registro da venda.
 - [x] Manter a captura de foto somente no comprovante.
-- [ ] Testar atomicidade, permissões e o fluxo do vendedor.
+- [x] Testar atomicidade, permissões e o fluxo do vendedor.
+- [x] Aplicar a nova paleta de contraste e revisar textos apagados em todas as telas.
+- [x] Reduzir o título da entrada e equilibrar as demais proporções de texto.
+- [x] Verificar contraste e legibilidade em celular e computador.
 - [ ] Aguardar expiração dos links de comprovantes emitidos antes da correção anterior (até uma hora); novos links não são emitidos.
 
 ## Infra
