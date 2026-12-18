@@ -99,6 +99,13 @@
       "when": 1797555004371,
       "tag": "0013_venda_prazo_atomica",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797555609558,
+      "tag": "0014_protege_comprovantes_custos_e_fotos",
+      "breakpoints": true
     }
   ]
 }

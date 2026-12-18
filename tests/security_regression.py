@@ -6,7 +6,7 @@ import asyncio
 import base64
 import secrets
 import uuid
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, expect
 from lovable_playwright_defaults import signed_in_context
 
 CLIENT = "const {supabase:s}=await import('/src/integrations/supabase/client.ts');"
@@ -24,8 +24,8 @@ async def main():
         browser=await p.chromium.launch(headless=True)
         owner_context=await signed_in_context(browser)
         owner=await owner_context.new_page()
-        await owner.goto('http://localhost:8080/dashboard',wait_until='networkidle')
-        assert await owner.get_by_role('heading',name='Painel do Dono',exact=True).count()==1, 'Owner session required'
+        await owner.goto('http://localhost:8080/dashboard',wait_until='domcontentloaded')
+        await expect(owner.get_by_role('heading',name='Painel do Dono',exact=True)).to_be_visible()
         async def new_user(role, team_id=None):
             email=f'security-{run}-{len(created)}@example.invalid'
             password=secrets.token_urlsafe(24)
@@ -39,17 +39,31 @@ async def main():
                 teams.append(team)
             ctx=await browser.new_context(); contexts.append(ctx)
             page=await ctx.new_page()
-            await page.goto('http://localhost:8080/auth',wait_until='networkidle')
+            await page.goto('http://localhost:8080/auth',wait_until='domcontentloaded')
             ok=await db(page,'const r=await s.auth.signInWithPassword(a);return !r.error;',{'email':email,'password':password})
             assert ok, 'Test account sign-in'
-            await page.goto('http://localhost:8080/dashboard',wait_until='networkidle')
+            await page.goto('http://localhost:8080/dashboard',wait_until='domcontentloaded')
             return page,result['userId']
         try:
             supervisor,supervisor_id=await new_user('supervisor')
             other,other_id=await new_user('supervisor')
             seller,seller_id=await new_user('seller',teams[0])
-            product=await db(owner,'const r=await s.from("products").insert(a).select("id").single();if(r.error)throw Error(r.error.message);return r.data.id;',{'name':f'Teste segurança {run}','central_stock':5,'sale_price':10})
+            image_path=await db(owner,'const r=await s.from("products").select("image_url").not("image_url","is",null).limit(1);if(r.error)throw Error(r.error.message);return r.data[0]?.image_url ?? null;')
+            assert image_path, 'An existing product image is required for the revocation check'
+            image_data=await seller.evaluate('async (path)=>{const m=await import("/src/lib/product-images.functions.ts");const r=await m.getProductImageUrls({data:{paths:[path]}});return r[path] ?? null;}',image_path)
+            assert image_data and image_data.startswith('data:image/'), 'Active member reads product image bytes without a signed link'
+            print('PASS product image requires an authorized read')
+            product=await db(owner,'const r=await s.from("products").insert(a).select("id").single();if(r.error)throw Error(r.error.message);return r.data.id;',{'name':f'Teste segurança {run}','central_stock':5,'sale_price':10,'unit_cost':4.25})
             products.append(product)
+            costs=await rpc(owner,'get_product_costs',{})
+            assert not costs['error'] and any(row['product_id']==product and float(row['unit_cost'])==4.25 for row in costs['data']), 'Owner reads product costs'
+            denied_costs=await rpc(seller,'get_product_costs',{})
+            assert denied_costs['error'], 'Seller cannot use the owner cost reader'
+            direct_cost=await db(seller,'const r=await s.from("products").select("unit_cost").eq("id",a);return !!r.error;',product)
+            assert direct_cost, 'Seller cannot select product costs directly'
+            safe_product=await db(seller,'const r=await s.from("products").select("id, name, sale_price").eq("id",a).single();return r.error?null:r.data;',product)
+            assert safe_product and safe_product['sale_price']==10, 'Seller keeps access to safe product fields'
+            print('PASS product costs are owner-only')
             r=await rpc(supervisor,'deliver_to_seller',{'p_seller_id':seller_id,'p_items':[{'product_id':product,'quantity':6}]})
             assert r['error'] and 'insuficiente' in r['error'], 'Insufficient central stock must fail'
             print('PASS central stock cannot go negative')
@@ -91,12 +105,24 @@ async def main():
             path=f'{seller_id}/{run}.png'
             uploaded=await db(seller,'const bytes=Uint8Array.from(atob(a.png),c=>c.charCodeAt(0)); const r=await s.storage.from("receipts").upload(a.path,new Blob([bytes],{type:"image/png"})); return !r.error;',{'png':png,'path':path})
             assert uploaded,'Private receipt upload'
-            payload['p_items'][0]['quantity']=1;payload['p_photo']=path
+            payload['p_items'][0]['quantity']=1
+            for field in ['p_photo','p_signature']:
+                attack=dict(payload)
+                attack[field]=f'{other_id}/{run}.png'
+                r=await rpc(seller,'register_sale',attack)
+                assert r['error'] and 'pertencer' in r['error'], f'Another user receipt path must be rejected in {field}'
+                partial=await db(owner,'const r=await s.from("sales").select("id").eq("customer_name",a);return r.data;',payload['p_customer'])
+                assert partial==[], 'Rejected receipt reference must not leave a partial sale'
+                on_hand=await db(owner,'const r=await s.from("seller_stock").select("quantity").eq("seller_id",a.seller).eq("product_id",a.product).single();return r.data.quantity;',{'seller':seller_id,'product':product})
+                assert on_hand==2, 'Rejected receipt reference must not decrement stock'
+            print('PASS sales cannot reference another user receipt')
+            payload['p_photo']=path
             r=await rpc(seller,'register_sale',payload)
             assert not r['error'],r['error']
             sale_id=r['data']; sales.append(sale_id)
-            assigned=await db(owner,'const r=await s.from("sales").select("campaign_id,total,paid_at,due_date").eq("id",a).single();return r.data;',sale_id)
+            assigned=await db(owner,'const r=await s.from("sales").select("campaign_id,total,paid_at,due_date,registered_by").eq("id",a).single();return r.data;',sale_id)
             assert assigned['campaign_id']==cid and assigned['total']==10,'Sale belongs to own team, not newest global campaign'
+            assert assigned['registered_by']==seller_id,'Sale receipt is bound to its registrar'
             assert assigned['due_date']==date,'Credit sale stores its due date in the same atomic call'
             print('PASS sale campaign belongs to seller team')
             print('PASS credit sale stores its due date atomically')
@@ -109,10 +135,10 @@ async def main():
             r=await rpc(supervisor,'mark_sale_paid',{'p_sale_id':sale_id,'p_paid':True})
             assert not r['error'],r['error']
             print('PASS only owner or responsible supervisor confirms receipt')
-            await owner.goto('http://localhost:8080/vendas',wait_until='networkidle')
-            assert await owner.get_by_text(payload['p_customer'],exact=True).count()==1
+            await owner.goto('http://localhost:8080/vendas',wait_until='domcontentloaded')
+            await expect(owner.get_by_text(payload['p_customer'],exact=True)).to_be_visible()
             await owner.get_by_text(payload['p_customer'],exact=True).click()
-            await owner.get_by_role('img',name='Foto da ficha da venda',exact=True).wait_for()
+            await expect(owner.get_by_role('img',name='Foto da ficha da venda',exact=True)).to_be_visible()
             image=await owner.get_by_role('img',name='Foto da ficha da venda',exact=True).evaluate('(e)=>({loaded:e.complete&&e.naturalWidth>0,url:e.src.startsWith("data:image/")})')
             assert image['loaded'] and image['url'],'Private receipt reads back through UI'
             await owner.screenshot(path='/tmp/browser/security/receipt.png')
@@ -124,9 +150,9 @@ async def main():
             assert r
             r=await db(seller,'const r=await s.from("location_pings").insert({seller_id:a,latitude:-9.665,longitude:-35.735});return !r.error;',seller_id)
             assert r
-            await owner.goto('http://localhost:8080/mapa',wait_until='networkidle')
+            await owner.goto('http://localhost:8080/mapa',wait_until='domcontentloaded')
             # The real Leaflet markers, including the malicious test profile.
-            await owner.locator('.leaflet-marker-icon').first.wait_for()
+            await expect(owner.locator('.leaflet-marker-icon').first).to_be_visible()
             found=False
             for marker in await owner.locator('.leaflet-marker-icon').all():
                 await marker.click(force=True)
@@ -147,6 +173,9 @@ async def main():
             rejected=await seller.evaluate('async (id)=>{try {const m=await import("/src/lib/receipts.functions.ts");await m.getSaleReceipts({data:{saleId:id}});return false;}catch{return true;}}',sale_id)
             assert rejected,'Removed seller cannot read receipt via server'
             print('PASS removed seller denied receipt bytes')
+            removed_image=await seller.evaluate('async (path)=>{try {const m=await import("/src/lib/product-images.functions.ts");const r=await m.getProductImageUrls({data:{paths:[path]}});return r[path] ?? null;}catch{return null;}}',image_path)
+            assert removed_image is None, 'Removed seller cannot fetch product image bytes again'
+            print('PASS removed seller denied product image bytes')
             await owner.evaluate('async (id)=>{const m=await import("/src/lib/users.functions.ts");await m.removeTeamUser({data:{userId:id}});}',supervisor_id)
             r=await db(supervisor,'const r=await s.from("campaigns").update({name:"unauthorized"}).eq("id",a).select("id");return r.error?0:r.data.length;',cid)
             assert r==0,'Removed supervisor cannot update own campaign'
@@ -161,6 +190,8 @@ async def main():
                 await db(owner,'await s.from("products").delete().eq("id",a);',pid)
             for tid in teams:
                 await owner.evaluate('async(id)=>{const m=await import("/src/lib/users.functions.ts");await m.deleteTeam({data:{teamId:id}});}',tid)
+            for uid in created:
+                await owner.evaluate('async(id)=>{const m=await import("/src/lib/users.functions.ts");await m.removeTeamUser({data:{userId:id}});}',uid)
             print('CLEANUP test users:',','.join(created))
             for c in contexts: await c.close()
             await browser.close()

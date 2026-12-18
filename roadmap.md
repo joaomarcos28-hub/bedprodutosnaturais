@@ -8,14 +8,11 @@ Sistema de estoque e vendas porta a porta (dono / supervisor / vendedor).
 - [x] Verificar as novas cores na tela de entrada e conferir ausência de erros.
 
 ## Pedido atual
-- [x] Exigir e gravar o vencimento de vendas a prazo na transação da venda.
-- [x] Enviar o vencimento na única chamada de registro da venda.
-- [x] Manter a captura de foto somente no comprovante.
-- [x] Testar atomicidade, permissões e o fluxo do vendedor.
-- [x] Aplicar a nova paleta de contraste e revisar textos apagados em todas as telas.
-- [x] Reduzir o título da entrada e equilibrar as demais proporções de texto.
-- [x] Verificar contraste e legibilidade em celular e computador.
-- [ ] Aguardar expiração dos links de comprovantes emitidos antes da correção anterior (até uma hora); novos links não são emitidos.
+- [x] Impedir que vendas referenciem comprovantes enviados por outra pessoa.
+- [x] Restringir o custo dos produtos ao dono, inclusive nas consultas diretas.
+- [x] Eliminar links temporários das fotos de produtos e exigir autorização a cada leitura.
+- [x] Testar os três ajustes com contas de equipe temporárias.
+- [ ] Aguardar expiração dos antigos links de comprovantes (até uma hora) e fotos de produtos (até seis horas); novos links não são emitidos.
 
 ## Infra
 - [ ] Ativar Lovable Cloud (banco + auth + storage)

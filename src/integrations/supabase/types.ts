@@ -446,6 +446,13 @@ export type Database = {
         Returns: undefined
       }
       ensure_profile: { Args: { p_full_name: string }; Returns: undefined }
+      get_product_costs: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          product_id: string
+          unit_cost: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

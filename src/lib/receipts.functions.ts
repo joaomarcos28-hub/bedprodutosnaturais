@@ -9,17 +9,19 @@ export const getSaleReceipts = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: sale, error } = await context.supabase
       .from("sales")
-      .select("photo_url, signature_url")
+      .select("seller_id, registered_by, photo_url, signature_url")
       .eq("id", data.saleId)
       .maybeSingle();
     if (error || !sale) throw new Error("Comprovante indisponível ou acesso negado.");
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const receiptOwnerId = sale.registered_by ?? sale.seller_id;
     async function readImage(path: string | null): Promise<string | null> {
       if (!path) return null;
-      // Only stored object paths, never caller URLs or external fetches.
-      if (path.includes("://") || path.startsWith("/") || path.split("/").includes("..")) {
-        throw new Error("Caminho de comprovante inválido.");
+      const segments = path.split("/");
+      // A sale may only expose an object uploaded by its registrar.
+      if (path.includes("://") || segments.length !== 2 || segments[0] !== receiptOwnerId || !segments[1] || segments.includes("..")) {
+        throw new Error("Comprovante indisponível ou acesso negado.");
       }
       const { data: blob, error: downloadError } = await supabaseAdmin.storage.from("receipts").download(path);
       if (downloadError || !blob) throw new Error("Não foi possível abrir o comprovante.");

@@ -4,6 +4,14 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const BUCKET = "product-images";
 
+function bytesToDataUrl(bytes: Uint8Array, mime: string): string {
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += 8192) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+  }
+  return `data:${mime};base64,${btoa(binary)}`;
+}
+
 /** Apenas o dono: gera a foto do produto com IA e guarda no armazenamento. */
 export const generateProductImage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -72,11 +80,10 @@ Fundo claro e natural, com folhas verdes, madeira clara e luz suave de janela. C
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const up = await supabaseAdmin.storage.from(BUCKET).upload(path, bytes, { contentType: mime! });
     if (up.error) throw new Error("Falha ao salvar a imagem.");
-    const signed = await supabaseAdmin.storage.from(BUCKET).createSignedUrl(path, 60 * 60);
-    return { path, url: signed.data?.signedUrl ?? "" };
+    return { path, url: bytesToDataUrl(bytes, mime!) };
   });
 
-/** Qualquer usuário logado: links temporários para mostrar as fotos dos produtos. */
+/** Membro ativo: lê as fotos somente após validar o produto pela RLS. */
 export const getProductImageUrls = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => z.object({ paths: z.array(z.string().max(200)).max(500) }).parse(data))
@@ -89,9 +96,12 @@ export const getProductImageUrls = createServerFn({ method: "POST" })
     const paths = [...new Set((rows ?? []).map((r) => r.image_url).filter((x): x is string => !!x))];
     if (!paths.length) return {} as Record<string, string>;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: signed } = await supabaseAdmin.storage.from(BUCKET).createSignedUrls(paths, 60 * 60 * 6);
     const out: Record<string, string> = {};
-    for (const s of signed ?? []) if (s.path && s.signedUrl) out[s.path] = s.signedUrl;
+    for (const path of paths) {
+      const { data: blob, error: downloadError } = await supabaseAdmin.storage.from(BUCKET).download(path);
+      if (downloadError || !blob || !["image/jpeg", "image/png", "image/webp"].includes(blob.type)) continue;
+      out[path] = bytesToDataUrl(new Uint8Array(await blob.arrayBuffer()), blob.type);
+    }
     return out;
   });
 
@@ -181,7 +191,7 @@ export const analyzeProductPhoto = createServerFn({ method: "POST" })
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const up = await supabaseAdmin.storage.from(BUCKET).upload(path, outBytes, { contentType: "image/png" });
       if (up.error) path = "";
-      else url = (await supabaseAdmin.storage.from(BUCKET).createSignedUrl(path, 3600)).data?.signedUrl ?? "";
+      else url = bytesToDataUrl(outBytes, "image/png");
     }
 
     return {

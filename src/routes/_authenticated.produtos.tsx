@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useMyRole } from "@/lib/auth";
 import { brl } from "@/lib/format";
@@ -13,6 +13,8 @@ import { Barcode, Camera, ImageIcon, Minus, Pencil, Plus, ScanLine, Sparkles, Tr
 import type { Product } from "@/lib/types";
 
 const BarcodeScanner = lazy(() => import("@/components/BarcodeScanner").then((m) => ({ default: m.BarcodeScanner })));
+
+const PRODUCT_COLUMNS = "id, barcode, name, category, sale_price, central_stock, low_stock_threshold, created_at, image_url, description";
 
 export const Route = createFileRoute("/_authenticated/produtos")({
   head: () => ({
@@ -60,10 +62,16 @@ function ProdutosPage() {
 
   const { data: products, isLoading } = useQuery({
     queryKey: ["products"],
+    enabled: role === "owner",
     queryFn: async (): Promise<Product[]> => {
-      const { data, error } = await supabase.from("products").select("*").order("name");
-      if (error) throw error;
-      return data;
+      const [productResult, costResult] = await Promise.all([
+        supabase.from("products").select(PRODUCT_COLUMNS).order("name"),
+        supabase.rpc("get_product_costs"),
+      ]);
+      if (productResult.error) throw productResult.error;
+      if (costResult.error) throw costResult.error;
+      const costById = new Map((costResult.data ?? []).map((row) => [row.product_id, Number(row.unit_cost)] as const));
+      return (productResult.data ?? []).map((product) => ({ ...product, unit_cost: costById.get(product.id) ?? 0 }));
     },
   });
 
@@ -87,11 +95,18 @@ function ProdutosPage() {
   const fetchUrls = useServerFn(getProductImageUrls);
   const [preview, setPreview] = useState("");
   const paths = (products ?? []).map((p) => p.image_url).filter((x): x is string => !!x);
-  const { data: imageUrls } = useQuery({
-    queryKey: ["product-image-urls", paths],
-    enabled: paths.length > 0,
-    staleTime: 1000 * 60 * 60,
-    queryFn: () => fetchUrls({ data: { paths } }),
+  const imageQueries = useQueries({
+    queries: paths.map((path) => ({
+      queryKey: ["product-image", path],
+      staleTime: 0,
+      gcTime: 0,
+      queryFn: async () => (await fetchUrls({ data: { paths: [path] } }))[path] ?? null,
+    })),
+  });
+  const imageUrls: Record<string, string> = {};
+  paths.forEach((path, index) => {
+    const url = imageQueries[index]?.data;
+    if (url) imageUrls[path] = url;
   });
 
   const generate = useMutation({
@@ -170,13 +185,13 @@ function ProdutosPage() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  async function handleScanned(code: string) {
+  function handleScanned(code: string) {
     setScanning(false);
     const clean = code.trim();
-    const { data } = await supabase.from("products").select("*").eq("barcode", clean).maybeSingle();
+    const data = products?.find((product) => product.barcode === clean);
     if (data) {
       toast.success("Produto encontrado: " + data.name);
-      openEdit(data as Product);
+      openEdit(data);
     } else {
       toast.info("Produto não cadastrado. Preencha os dados para cadastrar.");
       setForm({ ...emptyForm, barcode: clean });
