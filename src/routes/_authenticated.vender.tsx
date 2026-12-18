@@ -49,7 +49,6 @@ export function VenderPage() {
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [signature, setSignature] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
-  const regPhotoInputRef = useRef<HTMLInputElement>(null);
 
   const { data: stock, isLoading } = useQuery({
     queryKey: ["my-stock", uid],
@@ -88,6 +87,7 @@ export function VenderPage() {
         p_longitude?: number;
         p_photo?: string;
         p_signature?: string;
+        p_due_date?: string;
       } = {
         p_items: items.map((i) => ({ product_id: i.productId, quantity: i.qty })),
         p_payment: payment,
@@ -95,6 +95,7 @@ export function VenderPage() {
         p_signature: sigPath,
       };
       if (customer.trim()) rpcArgs.p_customer = customer.trim();
+      if (payment === "prazo") rpcArgs.p_due_date = dueDate;
       if (coords) {
         rpcArgs.p_latitude = coords.latitude;
         rpcArgs.p_longitude = coords.longitude;
@@ -102,9 +103,6 @@ export function VenderPage() {
 
       const { data: saleId, error } = await supabase.rpc("register_sale", rpcArgs);
       if (error) throw error;
-      if (payment === "prazo" && saleId) {
-        await supabase.rpc("set_sale_due_date", { p_sale_id: saleId as string, p_due: dueDate });
-      }
       if (coords) {
         await supabase.from("location_pings").insert({ seller_id: uid, ...coords });
       }
@@ -193,35 +191,10 @@ export function VenderPage() {
         <div className="grid gap-4 lg:grid-cols-2">
           {/* Escolher produtos */}
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
+            <CardHeader>
               <CardTitle>1. Produtos</CardTitle>
-              <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-input bg-card px-3.5 text-sm font-semibold text-foreground shadow-soft transition-all hover:border-primary/40 hover:bg-accent active:scale-[0.98] select-none">
-                <Camera className="h-4 w-4" /> Registro com foto
-                <input
-                  ref={regPhotoInputRef}
-                  type="file"
-                  accept="image/*"
-                  capture="environment"
-                  className="hidden"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0] ?? null;
-                    e.target.value = "";
-                    if (f) {
-                      setPhotoFile(f);
-                      setPhotoPreview(URL.createObjectURL(f));
-                      toast.success("Foto registrada! Ela será salva com a venda.");
-                    }
-                  }}
-                />
-              </label>
             </CardHeader>
             <CardContent className="space-y-2">
-              {photoPreview && (
-                <div className="mb-3 rounded-xl border border-border overflow-hidden">
-                  <img src={photoPreview} alt="Foto registrada" className="max-h-40 w-full object-cover" />
-                  <p className="px-3 py-1.5 text-xs text-muted-foreground">Foto registrada ✔</p>
-                </div>
-              )}
               {stock?.map((r) =>
                 r.product ? (
                   <div key={r.product_id} className="flex items-center justify-between gap-2 rounded-lg bg-secondary/50 px-3 py-2">

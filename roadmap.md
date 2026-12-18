@@ -8,15 +8,11 @@ Sistema de estoque e vendas porta a porta (dono / supervisor / vendedor).
 - [x] Verificar as novas cores na tela de entrada e conferir ausência de erros.
 
 ## Pedido atual
-- [x] Corrigir mapa, recebimentos, equipes, estoque, campanhas e acesso após remoção.
-- [x] Verificar as proteções com contas temporárias de supervisor/vendedor, venda, comprovante e mapa.
-- [ ] Aguardar expiração dos links de comprovantes emitidos antes da correção (até uma hora); novos links não são emitidos.
-- [x] Ajustar o fundo proporcionalmente, sem faixas vazias.
-- [x] Exibir “Desenvolvido por jmarcoslds” abaixo da entrada.
-- [x] Verificar fundo e assinatura em celular, tablet e computador (320, 390, 768 e 1280px).
-- [x] Confirmar ativação da skill Refatorar Código.
-- [x] Ajustar a tela inicial para celulares iOS/Android, tablets e computadores.
-- [x] Verificar a tela inicial nos diferentes tamanhos (320–1440px, paisagem e altura reduzida).
+- [x] Exigir e gravar o vencimento de vendas a prazo na transação da venda.
+- [x] Enviar o vencimento na única chamada de registro da venda.
+- [x] Manter a captura de foto somente no comprovante.
+- [ ] Testar atomicidade, permissões e o fluxo do vendedor.
+- [ ] Aguardar expiração dos links de comprovantes emitidos antes da correção anterior (até uma hora); novos links não são emitidos.
 
 ## Infra
 - [ ] Ativar Lovable Cloud (banco + auth + storage)

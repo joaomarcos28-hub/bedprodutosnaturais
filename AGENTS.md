@@ -13,3 +13,4 @@
 - Gate database access with a restrictive active-membership policy and protect membership fields with a trigger; existing tokens must lose access immediately after removal.
 - Read receipt bytes only through an authenticated server function after sale-level RLS authorization; signed storage capabilities cannot enforce immediate removal.
 - Assign campaigns on sale insertion by the seller's team and decrement inventory with conditional atomic updates; client choices and concurrent requests must not corrupt attribution or stock.
+- Record credit-sale due dates inside the register_sale transaction and submit each sale with one RPC; a later due-date update could leave a partially completed sale.

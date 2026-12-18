@@ -92,6 +92,13 @@
       "when": 1795832827522,
       "tag": "0012_protege_acessos_estoque_recebimentos",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797555004371,
+      "tag": "0013_venda_prazo_atomica",
+      "breakpoints": true
     }
   ]
 }

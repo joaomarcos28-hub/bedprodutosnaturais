@@ -68,13 +68,21 @@ async def main():
             r=await db(supervisor,'const r=await s.from("campaigns").insert(a);return r.error?.message;',camp)
             assert r,'Supervisor cannot create campaign for another supervisor'
             print('PASS supervisor campaign scope')
+            missing_due={'p_items':[{'product_id':product,'quantity':1}],'p_payment':'prazo','p_customer':f'Teste segurança {run}'}
+            r=await rpc(seller,'register_sale',missing_due)
+            assert r['error'] and 'vencimento' in r['error'], 'Credit sale requires a due date'
+            partial=await db(owner,'const r=await s.from("sales").select("id").eq("customer_name",a);return r.data;',missing_due['p_customer'])
+            assert partial==[], 'Rejected credit sale must not leave a partial sale'
+            on_hand=await db(owner,'const r=await s.from("seller_stock").select("quantity").eq("seller_id",a.seller).eq("product_id",a.product).single();return r.data.quantity;',{'seller':seller_id,'product':product})
+            assert on_hand==2, 'Rejected credit sale must not decrement stock'
+            print('PASS missing due date rejects the whole sale')
             camp['supervisor_id']=supervisor_id
             cid=await db(supervisor,'const r=await s.from("campaigns").insert(a).select("id").single();if(r.error)throw Error(r.error.message);return r.data.id;',camp)
             campaigns.append(cid)
             camp['number']=990002;camp['supervisor_id']=other_id
             cid_other=await db(other,'const r=await s.from("campaigns").insert(a).select("id").single();if(r.error)throw Error(r.error.message);return r.data.id;',camp)
             campaigns.append(cid_other)
-            payload={'p_items':[{'product_id':product,'quantity':3}],'p_payment':'prazo','p_customer':f'Teste segurança {run}'}
+            payload={'p_items':[{'product_id':product,'quantity':3}],'p_payment':'prazo','p_customer':f'Teste segurança {run}','p_due_date':date}
             r=await rpc(seller,'register_sale',payload)
             assert r['error'] and 'insuficiente' in r['error'], 'Seller stock must cover sale'
             print('PASS seller stock cannot go negative')
@@ -87,9 +95,11 @@ async def main():
             r=await rpc(seller,'register_sale',payload)
             assert not r['error'],r['error']
             sale_id=r['data']; sales.append(sale_id)
-            assigned=await db(owner,'const r=await s.from("sales").select("campaign_id,total,paid_at").eq("id",a).single();return r.data;',sale_id)
+            assigned=await db(owner,'const r=await s.from("sales").select("campaign_id,total,paid_at,due_date").eq("id",a).single();return r.data;',sale_id)
             assert assigned['campaign_id']==cid and assigned['total']==10,'Sale belongs to own team, not newest global campaign'
+            assert assigned['due_date']==date,'Credit sale stores its due date in the same atomic call'
             print('PASS sale campaign belongs to seller team')
+            print('PASS credit sale stores its due date atomically')
             r=await rpc(seller,'mark_sale_paid',{'p_sale_id':sale_id,'p_paid':True})
             assert r['error'],'Seller cannot confirm own receivable'
             pending=await db(owner,'const r=await s.from("sales").select("paid_at").eq("id",a).single();return r.data.paid_at;',sale_id)

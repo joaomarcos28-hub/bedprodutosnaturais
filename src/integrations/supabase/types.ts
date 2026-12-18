@@ -27,6 +27,7 @@ export type Database = {
           status: string
           supervisor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           created_at?: string
@@ -69,6 +70,7 @@ export type Database = {
           recorded_at: string
           seller_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           latitude: number
@@ -104,6 +106,7 @@ export type Database = {
           seller_id: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -162,6 +165,7 @@ export type Database = {
           sale_price: number
           unit_cost: number
         }
+        ComputedFields: never
         Insert: {
           barcode?: string | null
           category?: string | null
@@ -199,6 +203,7 @@ export type Database = {
           phone: string | null
           team_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -233,6 +238,7 @@ export type Database = {
           sale_id: string
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           product_id?: string | null
@@ -282,6 +288,7 @@ export type Database = {
           signature_url: string | null
           total: number
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           created_at?: string
@@ -341,6 +348,7 @@ export type Database = {
           seller_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           product_id: string
@@ -379,6 +387,7 @@ export type Database = {
           name: string
           supervisor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -407,6 +416,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -429,7 +439,7 @@ export type Database = {
         Returns: undefined
       }
       can_manage_sale: { Args: { p_sale_id: string }; Returns: boolean }
-      clear_movements: { Args: never; Returns: number }
+      clear_movements: { Args: Record<PropertyKey, never>; Returns: number }
       delete_sale: { Args: { p_sale_id: string }; Returns: undefined }
       deliver_to_seller: {
         Args: { p_items: Json; p_seller_id: string }
@@ -443,7 +453,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_active_member: { Args: never; Returns: boolean }
+      is_active_member: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_team_supervisor: {
         Args: { p_seller: string; p_supervisor: string }
         Returns: boolean
@@ -455,6 +465,7 @@ export type Database = {
       register_sale: {
         Args: {
           p_customer?: string
+          p_due_date?: string
           p_items: Json
           p_latitude?: number
           p_longitude?: number
