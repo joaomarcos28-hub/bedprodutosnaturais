@@ -2,6 +2,11 @@
 
 Sistema de estoque e vendas porta a porta (dono / supervisor / vendedor).
 
+## Ajustes de cores e textos
+- [x] Aplicar a paleta suave solicitada e a nova cor de seleção, sem alterar layout ou funcionalidades.
+- [x] Conferir textos e metadados de todas as telas; nenhum mojibake encontrado no código atual.
+- [x] Verificar as novas cores na tela de entrada e conferir ausência de erros.
+
 ## Pedido atual
 - [x] Corrigir mapa, recebimentos, equipes, estoque, campanhas e acesso após remoção.
 - [x] Verificar as proteções com contas temporárias de supervisor/vendedor, venda, comprovante e mapa.
